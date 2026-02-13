@@ -1,14 +1,15 @@
 import React from 'react'
+import { NavigationContainer } from '@react-navigation/native'
 import { Provider } from 'react-redux'
 import { store } from './src/app/store'
-import TodoScreen from './src/screens/TodoScreen'
+import BottomTabs from './src/navigation/BottomTabs'
 
-const App = () => {
+export default function App() {
   return (
     <Provider store={store}>
-      <TodoScreen />
+      <NavigationContainer>
+        <BottomTabs />
+      </NavigationContainer>
     </Provider>
   )
 }
-
-export default App

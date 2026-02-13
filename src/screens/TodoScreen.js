@@ -19,7 +19,7 @@ import {
 
 import TodoItem from '../components/TodoItem'
 
-const TodoScreen = () => {
+const TodoScreen = ({ filter }) => {
   const { data = [], error, isLoading } = useGetTodosQuery()
 
   const [addTodo] = useAddTodoMutation()
@@ -38,7 +38,6 @@ const TodoScreen = () => {
       completed: false,
       userId: 1,
     })
-
     setText('')
   }
 
@@ -71,6 +70,13 @@ const TodoScreen = () => {
     )
   }
 
+  // Apply filter
+  const filteredData = data.filter((item) => {
+    if (filter === 'completed') return item.completed
+    if (filter === 'pending') return !item.completed
+    return true
+  })
+
   return (
     <View style={styles.container}>
       <Text style={styles.heading}>Todo CRUD App</Text>
@@ -86,7 +92,7 @@ const TodoScreen = () => {
       </View>
 
       <FlatList
-        data={data}
+        data={filteredData}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
           <TodoItem
