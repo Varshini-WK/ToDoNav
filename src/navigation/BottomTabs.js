@@ -1,10 +1,13 @@
 import React from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import Ionicons from 'react-native-vector-icons/Ionicons'
 
 import AllTodosScreen from '../screens/AllTodosScreen'
 import CompletedScreen from '../screens/CompletedScreen'
 import PendingScreen from '../screens/PendingScreen'
+
+import AllIcon from '../assets/all.svg'
+import DoneIcon from '../assets/done.svg'
+import PendingIcon from '../assets/pending.svg'
 
 const Tab = createBottomTabNavigator()
 
@@ -13,17 +16,13 @@ const BottomTabs = () => {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         tabBarIcon: ({ color, size }) => {
-          let iconName
-
           if (route.name === 'All') {
-            iconName = 'list'
+            return <AllIcon width={size} height={size} fill={color} />
           } else if (route.name === 'Completed') {
-            iconName = 'checkmark-done'
+            return <DoneIcon width={size} height={size} fill={color} />
           } else if (route.name === 'Pending') {
-            iconName = 'time'
+            return <PendingIcon width={size} height={size} fill={color} />
           }
-
-          return <Ionicons name={iconName} size={size} color={color} />
         },
         tabBarActiveTintColor: 'blue',
         tabBarInactiveTintColor: 'gray',
